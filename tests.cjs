@@ -230,5 +230,12 @@ t('mind map settings match PHENO', () => {
   assert.ok(leaf('急性腦傷', '起始').includes('RR 14–18'));
 });
 
+t('tab 6 practice: answers spread over A–D, none more than 3', () => {
+  const blk = html.match(/const CASES=(\[[\s\S]*?\]);\nlet qi=0/);
+  const old = new Function('return ' + blk[1])();
+  assert.equal(old.length, 10);
+  [0, 1, 2, 3].forEach(k => { const n = old.filter(c => c.a === k).length; assert.ok(n >= 2 && n <= 3, 'answer ' + k + ': ' + n); });
+});
+
 console.log(`\n${pass} passed, ${fail} failed`);
 process.exit(fail ? 1 : 0);

@@ -1334,16 +1334,16 @@ const MODES=[
 ];
 $('#m-tbl').innerHTML=MODES.map(r=>`<tr><td><b>${esc(r[0])}</b></td>${r.slice(1).map(c=>`<td class="small">${esc(c)}</td>`).join('')}</tr>`).join('');
 const CASES=[
-  {t:'重度 ARDS',s:'65 歲男性肺炎，插管後深鎮靜，FiO₂ 0.8、PEEP 12，P/F 85，VT 500 mL（PBW 66 kg），Pplat 33。下一步最優先？',o:['改成 PC 讓 Ppeak 降低','VT 降到約 400 mL（6 mL/kg），RR 上調，並安排俯臥','改 APRV','先做 40 cmH₂O 持續 40 秒肺泡擴張'],a:1,x:'VT 7.6 mL/kg 且 Pplat > 30，先回到 6 mL/kg 並上調 RR。P/F < 150 符合俯臥條件（≥ 16 小時）。換模式不會改變肺保護目標；長時間高壓擴張術 ATS 2024 強烈反對。'},
-  {t:'COPD 合併明顯 auto-PEEP',s:'COPD 插管後 RR 22、VT 500、流速 45 L/min，total PEEP 14（設定 5），血壓 85/50。',o:['提高 PEEP 到 14 抵銷 auto-PEEP','降低 RR、提高流速，必要時斷開管路讓肺排氣','加快 RR 讓 PaCO₂ 正常','改 PSV'],a:1,x:'動態過度膨脹造成低血壓。延長呼氣：先降 RR（效果最大），再提高流速與降 VT；血壓差時斷開管路 30–60 秒。被動通氣時外加 PEEP 不會減少過度膨脹。'},
-  {t:'重度氣喘',s:'氣喘插管後 Ppeak 55、Pplat 24、auto-PEEP 6，pH 7.22、PaCO₂ 70。',o:['Ppeak 太高，立即降 VT 到 4 mL/kg','Pplat 與 auto-PEEP 可接受，維持低 RR 並容許高碳酸血症','RR 加到 28 降 PaCO₂','改 PC 讓 Ppeak 降到 30'],a:1,x:'Ppeak − Pplat 31 主要是氣道阻力，不是肺泡壓。Pplat < 30、auto-PEEP < 10–15、pH ≥ 7.20 皆在可接受範圍，加 RR 反而加重過度膨脹。'},
+  {t:'重度 ARDS',s:'65 歲男性肺炎，插管後深鎮靜，FiO₂ 0.8、PEEP 12，P/F 85，VT 500 mL（PBW 66 kg），Pplat 33。下一步最優先？',o:['改成 PC 讓 Ppeak 降低','改 APRV','VT 降到約 400 mL（6 mL/kg），RR 上調，並安排俯臥','先做 40 cmH₂O 持續 40 秒肺泡擴張'],a:2,x:'VT 7.6 mL/kg 且 Pplat > 30，先回到 6 mL/kg 並上調 RR。P/F < 150 符合俯臥條件（≥ 16 小時）。換模式不會改變肺保護目標；長時間高壓擴張術 ATS 2024 強烈反對。'},
+  {t:'COPD 合併明顯 auto-PEEP',s:'COPD 插管後 RR 22、VT 500、流速 45 L/min，total PEEP 14（設定 5），血壓 85/50。',o:['降低 RR、提高流速，必要時斷開管路讓肺排氣','提高 PEEP 到 14 抵銷 auto-PEEP','加快 RR 讓 PaCO₂ 正常','改 PSV'],a:0,x:'動態過度膨脹造成低血壓。延長呼氣：先降 RR（效果最大），再提高流速與降 VT；血壓差時斷開管路 30–60 秒。被動通氣時外加 PEEP 不會減少過度膨脹。'},
+  {t:'重度氣喘',s:'氣喘插管後 Ppeak 55、Pplat 24、auto-PEEP 6，pH 7.22、PaCO₂ 70。',o:['Ppeak 太高，立即降 VT 到 4 mL/kg','RR 加到 28 降 PaCO₂','改 PC 讓 Ppeak 降到 30','Pplat 與 auto-PEEP 可接受，維持低 RR 並容許高碳酸血症'],a:3,x:'Ppeak − Pplat 31 主要是氣道阻力，不是肺泡壓。Pplat < 30、auto-PEEP < 10–15、pH ≥ 7.20 皆在可接受範圍，加 RR 反而加重過度膨脹。'},
   {t:'術後甦醒',s:'腹部手術後，已清醒、能遵從指令，FiO₂ 0.35、PEEP 5，血流動力學穩定。',o:['維持 A/C 到隔天','進行 SBT（PSV 5–8／CPAP 或 T-piece）評估拔管','改 SIMV 慢慢減 RR','加深鎮靜等傷口不痛'],a:1,x:'符合 SBT 條件就做，不需要 SIMV 漸進。詳見呼吸器脫離導航。'},
-  {t:'神經肌肉無力',s:'GBS 病人 SpO₂ 97%（room air），肺活量 12 mL/kg，PaCO₂ 48。',o:['血氧正常，持續觀察','已達插管或通氣支持條件，評估氣道保護後給予支持','給氧氣面罩','只看 SpO₂ 即可'],a:1,x:'肺活量 < 15–20 mL/kg 與 PaCO₂ 上升代表呼吸肌衰竭；血氧正常不代表通氣足夠。延髓肌無力、無法保護氣道時 NIV 不適合。'},
-  {t:'重度代謝性酸中毒',s:'DKA，pH 6.95、HCO₃⁻ 5、PaCO₂ 18，意識變差需插管。',o:['設定 RR 14、VT 6 mL/kg 即可','以高分鐘通氣（RR 28–35、VT 約 8 mL/kg）維持 PaCO₂ 約 15–18，15–20 分鐘複驗','讓 PaCO₂ 回到 40','插管後先手壓 5 分鐘再接機器'],a:1,x:'Winter 公式預期 PaCO₂ = 1.5 × 5 + 8 = 15.5。設定 RR 14 會讓 PaCO₂ 迅速上升而使 pH 崩落。'},
-  {t:'心因性肺水腫',s:'急性心衰竭肺水腫，清醒、可配合，SpO₂ 86%（NRM），RR 34。',o:['立即插管','CPAP 或 Bilevel NIV，同時治療心衰竭並監測 1–2 小時內反應','HFNC 50 L/min 後觀察一天','只給利尿劑'],a:1,x:'ERS/ATS 2017 強建議心因性肺水腫使用 CPAP 或 Bilevel。若意識變差、休克或 NIV 無改善，則插管。'},
+  {t:'神經肌肉無力',s:'GBS 病人 SpO₂ 97%（room air），肺活量 12 mL/kg，PaCO₂ 48。',o:['已達插管或通氣支持條件，評估氣道保護後給予支持','血氧正常，持續觀察','給氧氣面罩','只看 SpO₂ 即可'],a:0,x:'肺活量 < 15–20 mL/kg 與 PaCO₂ 上升代表呼吸肌衰竭；血氧正常不代表通氣足夠。延髓肌無力、無法保護氣道時 NIV 不適合。'},
+  {t:'重度代謝性酸中毒',s:'DKA，pH 6.95、HCO₃⁻ 5、PaCO₂ 18，意識變差需插管。',o:['設定 RR 14、VT 6 mL/kg 即可','讓 PaCO₂ 回到 40','以高分鐘通氣（RR 28–35、VT 約 8 mL/kg）維持 PaCO₂ 約 15–18，15–20 分鐘複驗','插管後先手壓 5 分鐘再接機器'],a:2,x:'Winter 公式預期 PaCO₂ = 1.5 × 5 + 8 = 15.5。設定 RR 14 會讓 PaCO₂ 迅速上升而使 pH 崩落。'},
+  {t:'心因性肺水腫',s:'急性心衰竭肺水腫，清醒、可配合，SpO₂ 86%（NRM），RR 34。',o:['立即插管','HFNC 50 L/min 後觀察一天','只給利尿劑','CPAP 或 Bilevel NIV，同時治療心衰竭並監測 1–2 小時內反應'],a:3,x:'ERS/ATS 2017 強建議心因性肺水腫使用 CPAP 或 Bilevel。若意識變差、休克或 NIV 無改善，則插管。'},
   {t:'準備 SBT',s:'肺炎改善，FiO₂ 0.35、PEEP 6，無升壓劑，RSBI 85，有咳嗽。',o:['RSBI 未 < 50，不能做 SBT','可以做 SBT；RSBI 只是參考，不是唯一關卡','先做 SIMV','再等 3 天'],a:1,x:'RSBI < 105 為傳統門檻，且不應作為唯一條件；符合 readiness 就做 SBT。'},
-  {t:'Ppeak 高、Pplat 正常',s:'VC 時 Ppeak 從 28 升到 46，Pplat 22（原 21），SpO₂ 穩定。',o:['改 PC 降低警報','找阻力原因：抽痰、咬管、支氣管痙攣、管路積水','降 PEEP','增加 VT'],a:1,x:'Ppeak − Pplat 由 7 增為 24，屬阻力型。改模式只會把問題藏起來（PC 時表現為 VT 下降）。'},
-  {t:'雙重觸發',s:'ARDS 病人 VC-A/C，VT 6 mL/kg、Ti 0.6 s，頻繁雙重觸發，實際送出的 VT 常到 12 mL/kg。',o:['忽略','找原因：延長 Ti、處理疼痛與酸血症；仍持續則加深鎮靜或短期肌鬆','改 PSV','增加 VT 到 10 mL/kg'],a:1,x:'雙重觸發讓肺保護失效（疊加呼吸）。先調 Ti 與處理驅動，再考慮鎮靜或肌鬆。'},
+  {t:'Ppeak 高、Pplat 正常',s:'VC 時 Ppeak 從 28 升到 46，Pplat 22（原 21），SpO₂ 穩定。',o:['找阻力原因：抽痰、咬管、支氣管痙攣、管路積水','改 PC 降低警報','降 PEEP','增加 VT'],a:0,x:'Ppeak − Pplat 由 7 增為 24，屬阻力型。改模式只會把問題藏起來（PC 時表現為 VT 下降）。'},
+  {t:'雙重觸發',s:'ARDS 病人 VC-A/C，VT 6 mL/kg、Ti 0.6 s，頻繁雙重觸發，實際送出的 VT 常到 12 mL/kg。',o:['忽略','改 PSV','找原因：延長 Ti、處理疼痛與酸血症；仍持續則加深鎮靜或短期肌鬆','增加 VT 到 10 mL/kg'],a:2,x:'雙重觸發讓肺保護失效（疊加呼吸）。先調 Ti 與處理驅動，再考慮鎮靜或肌鬆。'},
 ];
 let qi=0;const qAns={};
 function renderQuiz(){
