@@ -157,6 +157,39 @@ hr.soft{border:0;border-top:1px dashed var(--line);margin:14px 0}
 .qnav button{min-width:34px}
 .qnav button[aria-current="true"]{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
 
+/* demo cases */
+.csteps{margin:6px 0 0;padding-left:22px;display:grid;gap:9px;font-size:14px}
+.csteps b{display:block}
+.csteps span{color:var(--ink-2)}
+#c-pick{grid-template-columns:repeat(3,minmax(0,1fr))}
+@media (max-width:860px){#c-pick{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:520px){#c-pick{grid-template-columns:minmax(0,1fr)}}
+.quiz .opts button:disabled{cursor:default;color:var(--ink)}
+#x-bar{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;justify-content:space-between}
+
+/* mind map */
+.mm{position:relative;display:grid;grid-template-columns:minmax(0,1fr) 112px minmax(0,1fr);column-gap:34px;align-items:start}
+#mm-links{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+#mm-links path{fill:none;stroke-width:2;opacity:.55}
+#mm-links path.dx{stroke:var(--accent)} #mm-links path.tx{stroke:var(--go)}
+.mm-side{position:relative;min-width:0}
+.mm-center{position:relative;align-self:center;background:var(--accent);color:var(--accent-ink);border-radius:12px;padding:16px 8px;text-align:center;font-family:var(--f-display);font-weight:700;line-height:1.45}
+.mm-col{margin-bottom:10px;font-size:16px}
+.mm-col.dx{color:var(--accent)} .mm-col.tx{color:var(--go)}
+.mm-branch{margin-bottom:10px}
+.mm-head{appearance:none;display:grid;grid-template-columns:minmax(0,1fr) auto;width:100%;border:0;border-radius:8px;padding:8px 12px;font:inherit;text-align:left;line-height:1.4;cursor:pointer}
+.mm-branch.dx .mm-head{background:var(--accent);color:var(--accent-ink)}
+.mm-branch.tx .mm-head{background:var(--go);color:var(--panel)}
+.mm-head::after{content:"＋";grid-column:2;grid-row:1/span 2;align-self:center;padding-left:10px}
+.mm-head[aria-expanded="true"]::after{content:"－"}
+.mm-head[aria-expanded="true"]{border-radius:8px 8px 0 0}
+.mm-t{font-weight:700;font-size:14.5px}
+.mm-s{font-size:12px;opacity:.9;grid-column:1}
+.mm-leaves{list-style:none;margin:0;padding:6px 12px;font-size:13.5px;border:1px solid var(--line);border-top:0;border-radius:0 0 8px 8px;background:var(--panel)}
+.mm-leaves li{padding:4px 0;border-bottom:1px dashed var(--line-2)}
+.mm-leaves li:last-child{border-bottom:0}
+@media (max-width:820px){.mm{grid-template-columns:minmax(0,1fr);row-gap:14px}#mm-links{display:none}.mm-center{order:-1;padding:10px}.mm-center br{display:none}}
+
 .refs{padding-left:20px;margin:0;display:grid;gap:8px;font-size:13.8px}
 .refgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
 @media (max-width:860px){.refgrid{grid-template-columns:minmax(0,1fr)}}
@@ -166,7 +199,10 @@ hr.soft{border:0;border-top:1px dashed var(--line);margin:14px 0}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 @media print{
   body{background:#fff;font-size:12.5px}
-  .tabs,.noprint,.toast{display:none!important}
+  .tabs,.noprint,.toast,#mm-links{display:none!important}
+  .mm-leaves[hidden]{display:block!important}
+  .mm{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+  .mm-center{display:none}
   .card{border-color:#bbb;break-inside:avoid}
   .two{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
   .sticky{position:static}
@@ -178,7 +214,7 @@ hr.soft{border:0;border-top:1px dashed var(--line);margin:14px 0}
   <header class="masthead">
     <div class="eyebrow">Adult invasive ventilation · settings, lung protection &amp; troubleshooting</div>
     <h1>呼吸器設定導航</h1>
-    <p class="sub">先判斷病生理，再選設定。依臨床情境（ARDS、COPD、氣喘、代謝性酸中毒、腦傷等）給成人侵入性呼吸器的起始設定與第一小時檢查。ARDS 頁依 2024 全球定義分級，搭配 ARDSNet PEEP/FiO₂ 表、VT／Pplat／pH 調整流程，以及 ATS 2024、ESICM 2023 的輔助治療建議。其餘分頁處理阻塞性疾病的 auto-PEEP、依血氣與呼吸力學調整設定、急性惡化與人機不同步的排查，最後是模式比較與案例練習。脫離呼吸器請見<a href="https://yht5582-source.github.io/mv-liberation/">呼吸器脫離導航</a>。</p>
+    <p class="sub">先判斷病生理，再選設定。依臨床情境（ARDS、COPD、氣喘、代謝性酸中毒、腦傷等）給成人侵入性呼吸器的起始設定與第一小時檢查。ARDS 頁依 2024 全球定義分級，搭配 ARDSNet PEEP/FiO₂ 表、VT／Pplat／pH 調整流程，以及 ATS 2024、ESICM 2023 的輔助治療建議。其餘分頁處理阻塞性疾病的 auto-PEEP、依血氣與呼吸力學調整設定、急性惡化與人機不同步的排查，接著是模式比較與案例練習。另有 6 個示範病例、20 題考題（基礎 10、高階 10）與心智圖。脫離呼吸器請見<a href="https://yht5582-source.github.io/mv-liberation/">呼吸器脫離導航</a>。</p>
     <div class="src"><span>ATS/ESICM/SCCM 2017</span><span>ATS ARDS Guideline Update 2024</span><span>ESICM ARDS Guidelines 2023</span><span>ARDS Global Definition 2024</span><span>ARDSNet protocol</span></div>
     <nav class="tabs" role="tablist" aria-label="功能分頁">
       <button class="tab" role="tab" id="tab-init" aria-controls="init" data-t="init"><b>1</b>起始設定</button>
@@ -187,7 +223,10 @@ hr.soft{border:0;border-top:1px dashed var(--line);margin:14px 0}
       <button class="tab" role="tab" id="tab-abg" aria-controls="abg" data-t="abg"><b>4</b>血氣與力學調整</button>
       <button class="tab" role="tab" id="tab-trbl" aria-controls="trbl" data-t="trbl"><b>5</b>疑難排解</button>
       <button class="tab" role="tab" id="tab-mode" aria-controls="mode" data-t="mode"><b>6</b>模式與案例</button>
-      <button class="tab" role="tab" id="tab-ref" aria-controls="ref" data-t="ref"><b>7</b>文獻</button>
+      <button class="tab" role="tab" id="tab-cases" aria-controls="cases" data-t="cases"><b>7</b>示範病例</button>
+      <button class="tab" role="tab" id="tab-quiz" aria-controls="quiz" data-t="quiz"><b>8</b>考題</button>
+      <button class="tab" role="tab" id="tab-map" aria-controls="map" data-t="map"><b>9</b>心智圖</button>
+      <button class="tab" role="tab" id="tab-ref" aria-controls="ref" data-t="ref"><b>10</b>文獻</button>
     </nav>
   </header>
 
@@ -478,7 +517,48 @@ hr.soft{border:0;border-top:1px dashed var(--line);margin:14px 0}
     </div>
   </section>
 
-  <!-- ============ 7. References ============ -->
+  <!-- ============ 7. Demo cases ============ -->
+  <section class="pane" id="cases" role="tabpanel" aria-labelledby="tab-cases" hidden>
+    <div class="stack">
+      <div class="card">
+        <h3>示範病例</h3>
+        <p class="small muted" style="margin-bottom:10px">6 個虛構病例，示範如何用前面各分頁一步步判斷。可以把病例數值帶入工具，再自己改數字看建議怎麼變。</p>
+        <div class="pheno" id="c-pick"></div>
+      </div>
+      <div id="c-body"></div>
+    </div>
+  </section>
+
+  <!-- ============ 8. Exam ============ -->
+  <section class="pane" id="quiz" role="tabpanel" aria-labelledby="tab-quiz" hidden>
+    <div class="stack">
+      <div class="card" id="x-bar">
+        <div class="seg noprint" id="x-set"><button data-v="all">全部 20 題</button><button data-v="basic">基礎 10 題</button><button data-v="adv">高階 10 題</button></div>
+        <div id="x-score" aria-live="polite"></div>
+        <button class="btn noprint" id="x-reset">重新作答</button>
+      </div>
+      <div class="stack" id="x-list"></div>
+    </div>
+  </section>
+
+  <!-- ============ 9. Mind map ============ -->
+  <section class="pane" id="map" role="tabpanel" aria-labelledby="tab-map" hidden>
+    <div class="card">
+      <div class="row noprint" style="justify-content:space-between;align-items:center;margin-bottom:12px">
+        <h3>呼吸器設定心智圖</h3>
+        <div class="row"><button class="btn" id="mm-open">全部展開</button><button class="btn" id="mm-close">全部收合</button></div>
+      </div>
+      <div class="mm" id="mm">
+        <svg id="mm-links" aria-hidden="true"></svg>
+        <div class="mm-side" id="mm-dx"></div>
+        <div class="mm-center" id="mm-center">先判斷<br>病生理<br>再選設定</div>
+        <div class="mm-side" id="mm-tx"></div>
+      </div>
+      <p class="small muted" style="margin-top:10px">點分支展開重點。數值都來自前面的分頁，詳細依據請回到各分頁與文獻。</p>
+    </div>
+  </section>
+
+  <!-- ============ 10. References ============ -->
   <section class="pane" id="ref" role="tabpanel" aria-labelledby="tab-ref" hidden>
     <div class="refgrid">
       <div class="card">
@@ -504,6 +584,8 @@ hr.soft{border:0;border-top:1px dashed var(--line);margin:14px 0}
           <li>Writing Group for the PReVENT Investigators. Low vs intermediate tidal volume strategy in ventilated ICU patients without ARDS. <i>JAMA</i> 2018;320:1872–1880. <a href="https://doi.org/10.1001/jama.2018.14280">doi:10.1001/jama.2018.14280</a></li>
           <li>Villar J, et al (DEXA-ARDS). Dexamethasone treatment for the acute respiratory distress syndrome. <i>Lancet Respir Med</i> 2020;8(3):267–276. <a href="https://doi.org/10.1016/S2213-2600(19)30417-5">doi:10.1016/S2213-2600(19)30417-5</a></li>
           <li>Meduri GU, et al. Methylprednisolone infusion in early severe ARDS. <i>Chest</i> 2007;131(4):954–963. <a href="https://doi.org/10.1378/chest.06-2100">doi:10.1378/chest.06-2100</a></li>
+          <li>Writing Group for the ART Investigators. Lung recruitment and titrated PEEP vs low PEEP in ARDS. <i>JAMA</i> 2017;318:1335–1345. <a href="https://doi.org/10.1001/jama.2017.14171">doi:10.1001/jama.2017.14171</a></li>
+          <li>Beitler JR, et al (EPVent-2). Esophageal pressure-guided PEEP vs empirical high PEEP-FiO₂ in ARDS. <i>JAMA</i> 2019;321:846–857. <a href="https://doi.org/10.1001/jama.2019.0555">doi:10.1001/jama.2019.0555</a></li>
           <li>Dequin PF, et al (CAPE COD). Hydrocortisone in severe community-acquired pneumonia. <i>N Engl J Med</i> 2023;388:1931–1941. <a href="https://doi.org/10.1056/NEJMoa2215145">doi:10.1056/NEJMoa2215145</a></li>
           <li>RECOVERY Collaborative Group. Dexamethasone in hospitalized patients with Covid-19. <i>N Engl J Med</i> 2021;384:693–704. <a href="https://doi.org/10.1056/NEJMoa2021436">doi:10.1056/NEJMoa2021436</a></li>
           <li>Papazian L, et al (ACURASYS). Neuromuscular blockers in early ARDS. <i>N Engl J Med</i> 2010;363:1107–1116. <a href="https://doi.org/10.1056/NEJMoa1005372">doi:10.1056/NEJMoa1005372</a></li>
@@ -511,6 +593,8 @@ hr.soft{border:0;border-top:1px dashed var(--line);margin:14px 0}
           <li>Leatherman J. Mechanical ventilation for severe asthma. <i>Chest</i> 2015;147(6):1671–1680. <a href="https://doi.org/10.1378/chest.14-1733">doi:10.1378/chest.14-1733</a></li>
           <li>Gattinoni L, et al. Ventilator-related causes of lung injury: the mechanical power. <i>Intensive Care Med</i> 2016;42:1567–1575. <a href="https://doi.org/10.1007/s00134-016-4505-2">doi:10.1007/s00134-016-4505-2</a></li>
           <li>Sinha P, et al. Physiologic analysis and clinical performance of the ventilatory ratio in ARDS. <i>Am J Respir Crit Care Med</i> 2019;199(3):333–341. <a href="https://doi.org/10.1164/rccm.201804-0692OC">doi:10.1164/rccm.201804-0692OC</a></li>
+          <li>Serpa Neto A, et al. Mechanical power of ventilation is associated with mortality. <i>Intensive Care Med</i> 2018;44:1914–1922. <a href="https://doi.org/10.1007/s00134-018-5375-6">doi:10.1007/s00134-018-5375-6</a></li>
+          <li>Akoumianaki E, et al. Mechanical ventilation-induced reverse-triggered breaths. <i>Chest</i> 2013;143:927–938. <a href="https://doi.org/10.1378/chest.12-1817">doi:10.1378/chest.12-1817</a></li>
           <li>Blanch L, et al. Asynchronies during mechanical ventilation are associated with mortality. <i>Intensive Care Med</i> 2015;41(4):633–641. <a href="https://doi.org/10.1007/s00134-015-3692-6">doi:10.1007/s00134-015-3692-6</a></li>
         </ol>
       </div>
@@ -525,7 +609,7 @@ hr.soft{border:0;border-top:1px dashed var(--line);margin:14px 0}
     </div>
   </section>
 
-  <p class="disclaimer">本工具用於成人加護病房的臨床教育與決策輔助，所有數值皆為起始建議，需依床邊評估、波形、血氣與病人反應持續調整，不能取代醫師與呼吸治療師的判斷。未涵蓋兒童、新生兒、ECMO 中的通氣設定與特殊模式（如 NAVA、PAV+）的參數調整。頁面不收集或傳送任何病人資料，所有計算都在瀏覽器內完成。最後檢視：2026-10-03。</p>
+  <p class="disclaimer">本工具用於成人加護病房的臨床教育與決策輔助，所有數值皆為起始建議，需依床邊評估、波形、血氣與病人反應持續調整，不能取代醫師與呼吸治療師的判斷。未涵蓋兒童、新生兒、ECMO 中的通氣設定與特殊模式（如 NAVA、PAV+）的參數調整。頁面不收集或傳送任何病人資料，所有計算都在瀏覽器內完成。示範病例皆為虛構。最後檢視：2026-11-01。</p>
 </div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
@@ -807,6 +891,205 @@ if (typeof module !== 'undefined') module.exports = VE;
 /*ENGINE-END*/
 </script>
 <script>
+/*CASES-START*/
+// Teaching content. Numbers in the text are asserted against VE in tests.cjs. Patients are fictional.
+var VCASES = [
+ {id:'ards',t:'重度 ARDS',s:'VT 被設成實際體重',tag:'ARDS',
+  who:'58 歲女性，身高 155 cm、體重 80 kg，社區型肺炎插管後轉入。外院以「6 mL/kg」設定 VT 480 mL。目前 VC-A/C，RR 22、PEEP 10、FiO₂ 0.8；PaO₂ 64、SpO₂ 90%；Pplat 35；pH 7.26、PaCO₂ 58。胸部 X 光雙側浸潤，心臟超音波左心功能正常。',
+  tiles:[['PBW','47.9','kg'],['VT / PBW','10','mL/kg','stop'],['P/F','80','','stop'],['驅動壓','25','cmH₂O','warn']],
+  steps:[
+   ['先換算 PBW','45.5 + 0.91 ×（155 − 152.4）= 47.9 kg。480 mL 是 6 mL/kg 乘上實際體重，換成 PBW 是 10 mL/kg。肺的大小跟身高有關，跟體重無關。'],
+   ['分級','P/F = 64 ÷ 0.8 = 80，PEEP ≥ 5，符合 2024 全球定義的重度 ARDS（P/F ≤ 100），Berlin 定義同級。'],
+   ['降 VT，同時補 RR','Pplat 35 > 30，每 ≤ 2 小時降 1 mL/kg：480 → 430 → 380 → 330 → 290 mL（6 mL/kg）。第一步時工具粗估 RR 22 → 26，每一步都要跟著補，否則 pH 會再掉。'],
+   ['對照 PEEP 表','FiO₂ 0.8 對應較低 PEEP 表 14、較高 PEEP 表 20–22，目前 PEEP 10 偏低。ATS 2024 對中重度 ARDS 有條件建議較高 PEEP，ESICM 2023 不表態。小幅上調，每次看 Pplat、驅動壓與血壓。'],
+   ['6 小時後複評','VT 290、PEEP 14、RR 34：Pplat 29、驅動壓 15、Cstat 19；pH 7.24、PaCO₂ 62。VT 與 Pplat 已達標；pH 仍低於 7.30，RR 調到上限 35，同時確認 auto-PEEP。'],
+   ['輔助治療','P/F < 150：穩定後 12–24 小時內開始俯臥，每次 ≥ 16 小時。類固醇依第 2 頁的表選方案（ATS 2024 有條件建議）。肌鬆不是所有 P/F < 150 都要打，留給深鎮靜下仍不同步或驅動壓過高的病人。'],
+   ['ECMO 時機','P/F 80 尚未符合 EOLIA 的「P/F < 80 超過 6 小時」，但此時就該聯絡 ECMO 中心，不要等到符合條件才打電話。']],
+  trap:['「6 mL/kg」沒講哪一種體重，交班時要連 PBW 一起講。','改 PC 讓壓力數字變好看，不會讓肺保護變好；VT 與驅動壓才是重點。','氧合差就做長時間高壓肺泡擴張：ATS 2024 與 ESICM 2023 都反對（ART 試驗死亡率較高）。'],
+  src:'ARDSNet 2000；Matthay 2024；Qadir（ATS）2024；Grasselli（ESICM）2023；PROSEVA 2013；EOLIA 2018',
+  load:[{label:'把這些數字帶入「ARDS 肺保護」',tab:'ards',sex:'f',height:'155',ards:{setting:'inv',pao2:'64',fio2:'0.8',spo2:'90',peep:'10',c1:true,c2:true,c3:true,tbl:'higher',n:{vt:'480',pplat:'35',peep:'10',rr:'22',ph:'7.26',paco2:'58'}}}]},
+ {id:'copd',t:'COPD 插管後低血壓',s:'auto-PEEP 與 PaCO₂ 目標',tag:'COPD',
+  who:'68 歲男性，身高 168 cm，COPD 急性惡化，NIV 2 小時後意識變差而插管。穩定期 PaCO₂ 58。接上呼吸器後血壓 78/50。VC-A/C，RR 24、VT 500、流速 45 L/min、PEEP 5；total PEEP 15、Ppeak 44、Pplat 28；pH 7.18、PaCO₂ 78。',
+  tiles:[['Te','1.83','s'],['I:E','1:2.7','','warn'],['auto-PEEP','10','cmH₂O','stop'],['Ppeak − Pplat','16','cmH₂O','warn']],
+  steps:[
+   ['血壓先處理','插管後低血壓先想動態過度膨脹。斷開管路 30–60 秒讓肺排氣，血壓回到 105/60，證實診斷。若斷開後沒有回升，要找氣胸等其他原因（見病例 6）。'],
+   ['算呼氣時間','Ti = 0.5 L ÷（45 ÷ 60）= 0.67 s，Te = 60 ÷ 24 − 0.67 = 1.83 s，I:E 1:2.7；auto-PEEP = 15 − 5 = 10。'],
+   ['重新接上','工具的順序是先降 RR（24 → 20，Te 2.33 s），再提高流速（80 L/min，Te 2.12 s），再降 VT。本例最後調到 RR 14、VT 420（6.5 mL/kg）、流速 70：Te 3.93 s，total PEEP 8，auto-PEEP 3。'],
+   ['不追 PaCO₂','如果把目標 58 直接輸入，算式會給 RR 24 → 32，工具同時警告會加重 auto-PEEP。這時該處理的是呼氣時間與阻塞。2 小時後 pH 7.29、PaCO₂ 62，可接受，並以 pH 為準慢慢回到平常值，不矯正到 40。'],
+   ['氧氣與藥物','SpO₂ 88–92%。經呼吸器給 salbutamol 加 ipratropium；類固醇相當於 prednisolone 40 mg/天 × 5 天。用 Ppeak − Pplat 是否下降評估反應。'],
+   ['醒來後的無效觸發','減鎮靜後出現無效觸發，total PEEP 12、設定 PEEP 5，auto-PEEP 7：外加 PEEP 約 6（約 80%）。調整後再量 total PEEP，若上升就退回。']],
+  trap:['病人完全被動時，把 PEEP 加到 15「抵銷」auto-PEEP，不會減少過度膨脹。','把 PaCO₂ 矯正到 40，腎臟保留的 HCO₃⁻ 會造成代謝性鹼中毒，之後更難脫離。','只換模式而不處理呼氣時間。'],
+  src:'Rochwerg（ERS/ATS NIV）2017；GOLD；本頁第 3 頁流程',
+  load:[{label:'把這些數字帶入「阻塞性疾病」',tab:'obs',sex:'m',height:'168',obs:{kind:'copd',rr:'24',vt:'500',flow:'45',peep:'5',tpeep:'15',ppeak:'44',pplat:'28',hypo:true}}]},
+ {id:'asthma',t:'重度氣喘',s:'I:E 看起來夠，肺仍在膨脹',tag:'氣喘',
+  who:'27 歲女性，身高 162 cm，氣喘重積狀態插管，插管時手壓過快。血壓 70/40。VC-A/C，RR 20、VT 400、流速 60 L/min、PEEP 5；total PEEP 20、Ppeak 68、Pplat 33；pH 7.12、PaCO₂ 82。',
+  tiles:[['PBW','54.2','kg'],['I:E','1:6.5','','ok'],['auto-PEEP','15','cmH₂O','stop'],['Pplat','33','cmH₂O','stop']],
+  steps:[
+   ['先斷開','血壓低先斷開管路 30–60 秒，血壓回升就是過度膨脹。沒有回升要立刻檢查兩側氣胸。'],
+   ['Ppeak 不是目標','Ppeak − Pplat = 35，大部分壓力耗在氣道。肺泡過度膨脹要看 Pplat 33（應 < 30）與 auto-PEEP 15（應 < 10–15）。'],
+   ['I:E 只是比例','Ti 0.4 s、Te 2.6 s，I:E 1:6.5 已超過 1:4，auto-PEEP 仍有 15。嚴重阻塞時肺排空需要的是絕對呼氣時間，要依 total PEEP 與 Pplat 判斷，不能因 I:E 達標就停手。'],
+   ['調整','RR 10、VT 330（6.1 mL/kg）、流速 90：Ti 0.22 s、Te 5.78 s。2 小時後 total PEEP 9（auto-PEEP 4）、Pplat 24、Ppeak 52。'],
+   ['容許高碳酸血症','2 小時後 pH 7.21、PaCO₂ 64，pH ≥ 7.20 就接受。本例因肺排空與支氣管擴張，PaCO₂ 反而下降；實際也可能上升，只要在安全範圍就不把 RR 加回去。'],
+   ['藥物','Salbutamol 加 ipratropium 經管路給藥；methylprednisolone 40–80 mg IV/天；magnesium sulfate 2 g IV 20 分鐘；鎮靜可用 ketamine 0.5–2 mg/kg/h。']],
+  trap:['看到 Ppeak 68 就改 PC：數字變小，肺泡壓沒有變小。','以外加 PEEP 抵銷 auto-PEEP：氣喘效果不一致，可能加重過度膨脹。','為了讓 PaCO₂ 好看把 RR 加回 20。'],
+  src:'Leatherman, Chest 2015；本頁第 3 頁流程',
+  load:[{label:'把這些數字帶入「阻塞性疾病」',tab:'obs',sex:'f',height:'162',obs:{kind:'asthma',rr:'20',vt:'400',flow:'60',peep:'5',tpeep:'20',ppeak:'68',pplat:'33',hypo:true}}]},
+ {id:'dka',t:'DKA 必須插管',s:'分鐘通氣接不上會怎樣',tag:'代謝性酸中毒',
+  who:'34 歲男性，身高 175 cm，DKA，意識變差、反覆嘔吐，團隊決定插管保護氣道。插管前 RR 38、估計 VT 650 mL（MV 約 24.7 L/min）；pH 6.98、PaCO₂ 20、HCO₃⁻ 5。',
+  tiles:[['PBW','70.6','kg'],['預期 PaCO₂','16','± 2','stop'],['插管前 MV','24.7','L/min'],['VT 8 mL/kg','560','mL']],
+  steps:[
+   ['算代償目標','Winter 公式 1.5 × 5 + 8 = 15.5（工具顯示約 16 ± 2）。預期值低於 20，呼吸器很難達到，工具直接亮紅燈。'],
+   ['接錯設定的代價','若用常規 RR 16、VT 500（MV 8 L/min）：假設 CO₂ 產生量與死腔不變，PaCO₂ ≈ 20 × 24.7 ÷ 8 ≈ 62，pH ≈ 6.52。幾分鐘內就可能心跳停止。'],
+   ['能給的上限','VT 560 mL（7.9 mL/kg）配 RR 35，MV 19.6 L/min，PaCO₂ 約 25、pH 約 6.91，仍比插管前差。所以能不插管就不插管，插管決定要有資深醫師在場。'],
+   ['插管流程','盡量維持病人原本的分鐘通氣，縮短呼吸中止時間；接上後立即用高 RR，不要長時間手壓空窗。15–20 分鐘複驗血氣。'],
+   ['讀血氣的陷阱','PaCO₂ 20 看起來「過度換氣」。若把目標填 40，算式給 RR 32 → 16，工具同時亮紅燈：PaCO₂ 低但 pH 也低，這是代償，不可降低分鐘通氣。'],
+   ['其他監測','RR 高時量 total PEEP 與 Pplat。同步治療病因，評估 bicarbonate 或緊急透析；胰島素、輸液與鉀的處理請見 DKA／HHS 頁。']],
+  trap:['用「正常」的 RR 14–16 接上呼吸器。','以 PaCO₂ 40 當目標。','插管後手壓數分鐘才接機器。'],
+  src:'本頁第 1、4 頁流程；Henderson–Hasselbalch 粗估，僅供理解量級',
+  load:[{label:'帶入「起始設定」',tab:'init',sex:'m',height:'175',init:{pheno:'metabolic',hco3:'5'}},{label:'帶入「血氣與力學調整」看陷阱',tab:'abg',sex:'m',height:'175',abg:{rr:'32',vt:'560',ph:'6.98',paco2:'20',tgt:'40',otgt:'std'}}]},
+ {id:'tbi',t:'重度腦外傷',s:'PaCO₂ 太低也是問題',tag:'腦傷',
+  who:'45 歲男性，身高 178 cm，車禍硬腦膜下出血，GCS 6，術後插管。VC-A/C，RR 22、VT 500、PEEP 5、FiO₂ 0.5；pH 7.50、PaCO₂ 28、ETCO₂ 24、SpO₂ 99%。瞳孔對稱，沒有腦疝脫徵象。',
+  tiles:[['PBW','73.3','kg'],['VT / PBW','6.8','mL/kg'],['PaCO₂','28','mmHg','warn'],['PaCO₂ − ETCO₂','4','mmHg']],
+  steps:[
+   ['問題在哪','沒有腦疝脫卻 PaCO₂ 28。過度換氣會讓腦血管收縮、腦血流下降。指引不建議預防性過度換氣（PaCO₂ ≤ 25），目標回到 35–45。'],
+   ['調 RR','目標 38：新 RR = 22 × 28 ÷ 38 ≈ 16，VT 不變。15–30 分鐘後複驗血氣。'],
+   ['用 ETCO₂ 追蹤','這次 PaCO₂ 與 ETCO₂ 差 4，可連續看趨勢，但差距會隨死腔與灌流改變，血壓或肺部狀況變化時要重新對照血氣。'],
+   ['氧氣與 PEEP','SpO₂ 99%、FiO₂ 0.5，可下調到 SpO₂ 94–98%，避免低血氧與明顯高血氧。維持 MAP 時，PEEP 5–8 一般不會明顯升高 ICP。'],
+   ['如果出現腦疝脫','數小時後右瞳孔放大、血壓上升：PaCO₂ 30–35 只作為短暫橋接。目標 32 時 RR 16 → 19，同時給高張治療、聯絡神經外科與安排影像，問題處理後回到正常碳酸。'],
+   ['合併 ARDS 時','肺保護常靠容許高碳酸血症，但 CO₂ 上升會增加腦血流與 ICP。優先用 RR 補足分鐘通氣，並監測 ICP，不要直接套用 ARDS 的容許高碳酸血症。']],
+  trap:['以為 PaCO₂ 低一點對腦比較好。','只看 ETCO₂、不對照血氣。','因為怕 ICP 上升而不敢給足夠的 PEEP，結果低血氧。'],
+  src:'Carney（BTF）2017；本頁第 1、4 頁流程',
+  load:[{label:'把這些數字帶入「血氣與力學調整」',tab:'abg',sex:'m',height:'178',abg:{rr:'22',vt:'500',ph:'7.50',paco2:'28',tgt:'38',fio2:'0.5',spo2:'99',peep:'5',otgt:'std'}}]},
+ {id:'acute',t:'突然去飽和',s:'高壓警報、血壓下降',tag:'急性惡化',
+  who:'62 歲男性，身高 170 cm，ARDS 恢復中，VC-A/C，RR 20、VT 400、PEEP 10、FiO₂ 0.5，平常 Ppeak 26、Pplat 21。左鎖骨下中心靜脈導管放置 20 分鐘後，高壓警報大響，SpO₂ 78%、血壓 70/40，Ppeak 46、Pplat 40。',
+  tiles:[['Ppeak − Pplat','6','cmH₂O'],['驅動壓','11 → 30','cmH₂O','stop'],['Cstat','36 → 13','mL/cmH₂O','stop'],['型態','彈性型','','stop']],
+  steps:[
+   ['第一步','脫離呼吸器，用 Ambu 接 100% 氧氣手壓。手壓很緊且沒有改善，問題在病人或氣管內管，不在機器。'],
+   ['跑 DOPE','ETCO₂ 波形還在、管路刻度沒變（不是滑脫）；抽痰管順利放下（不是阻塞）；左側呼吸音消失，肺超音波左側沒有 lung sliding（氣胸）。'],
+   ['壓力型態印證','Ppeak − Pplat 6、驅動壓由 11 升到 30、Cstat 由 36 掉到 13，屬彈性型。對照組：若 Ppeak 46、Pplat 22，差值 24，就是阻力型，要先想痰栓或咬管。'],
+   ['處置','臨床判斷為張力性氣胸，先針刺減壓再放胸管，不等胸部 X 光。'],
+   ['複評','放胸管後 Ppeak 28、Pplat 22、驅動壓 12、Cstat 33，SpO₂ 93%。確認胸管漏氣量與 VT 是否送足，再回頭檢查 PEEP 與 Pplat。'],
+   ['若不是氣胸','彈性型還要想主支氣管插管、痰栓造成肺葉塌陷、肺水腫或 ARDS 惡化、auto-PEEP、腹內壓上升。']],
+  trap:['先調設定或先等 X 光，延誤減壓。','關掉高壓警報或改 PC：警報沒了，VT 也沒了。','沒量 Pplat 就用 Ppeak 判斷。不穩定時先手壓處理，穩定後再量。'],
+  src:'本頁第 5 頁流程',
+  load:[{label:'把這些數字帶入「疑難排解」',tab:'trbl',sex:'m',height:'170',trbl:{ppeak:'46',pplat:'40',peep:'10',tpeep:''}}]}
+];
+/*CASES-END*/
+
+/*QUIZ-START*/
+// a = index into o as written (fixed order, A–D 5 each). Calculations are asserted in tests.cjs.
+var VQUIZ = [
+ {l:'basic',q:'女性，身高 160 cm，實際體重 85 kg，ARDS。VT 6 mL/kg 應設多少？',o:['510 mL（實際體重）','約 420 mL','約 310 mL（PBW 52.4 kg）','約 370 mL（校正體重）'],a:2,x:'PBW = 45.5 + 0.91 ×（160 − 152.4）= 52.4 kg，6 mL/kg ≈ 310 mL。VT 一律用 PBW；420 mL 是 8 mL/kg PBW。',src:'ARDSNet'},
+ {l:'basic',q:'插管病人 PEEP 8，PaO₂ 75、FiO₂ 0.5，雙側浸潤、非心因性，1 週內發生。嚴重度？',o:['輕度','中度','重度','不符合 ARDS'],a:1,x:'P/F = 150。輕度 201–300、中度 101–200、重度 ≤ 100。',src:'全球定義 2024'},
+ {l:'basic',q:'VC-A/C，Ppeak 由 28 升到 45，Pplat 23（原 22），PEEP 8，SpO₂ 穩定。最可能的問題？',o:['氣道阻力上升：分泌物、咬管、支氣管痙攣','順應性下降：氣胸或肺水腫','自動觸發','PEEP 不足'],a:0,x:'Ppeak − Pplat 由 6 變 22，Pplat 幾乎沒變，屬阻力型。',src:'第 5 頁'},
+ {l:'basic',q:'VT 400 mL、Pplat 28、PEEP 10。驅動壓與靜態順應性？',o:['驅動壓 10、Cstat 40','驅動壓 28、Cstat 14','驅動壓 18、Cstat 40','驅動壓 18、Cstat 約 22'],a:3,x:'驅動壓 = Pplat − PEEP = 18；Cstat = VT ÷ 驅動壓 = 400 ÷ 18 ≈ 22 mL/cmH₂O。',src:'第 4 頁'},
+ {l:'basic',q:'ARDSNet 較低 PEEP 表，FiO₂ 0.7 對應的 PEEP？',o:['5–8','10–14','14–18','20–22'],a:1,x:'較低表 FiO₂ 0.7 對應 PEEP 10、12、14。20–22 是較高表 FiO₂ 0.8。',src:'ARDSNet'},
+ {l:'basic',q:'ARDS，VT 6 mL/kg、Pplat 26、RR 20，pH 7.25、PaCO₂ 55。ARDSNet 的下一步？',o:['上調 RR（最高 35），直到 pH > 7.30 或 PaCO₂ < 25','VT 加到 8 mL/kg','先給 NaHCO₃','任何 pH 都容許，不必處理'],a:0,x:'pH 7.15–7.30 先上調 RR。NaHCO₃ 與增加 VT 是 pH < 7.15 且 RR 已到 35 時才考慮。',src:'ARDSNet'},
+ {l:'basic',q:'COPD 穩定期 PaCO₂ 58，插管後的通氣與氧合目標？',o:['PaCO₂ 40、SpO₂ 92–96%','SpO₂ ≥ 98%','RR 加到 24，PaCO₂ 越低越好','以 pH 為準回到約 58，SpO₂ 88–92%'],a:3,x:'矯正到 40 會造成代謝性鹼中毒，之後更難脫離；提高 RR 也會加重 auto-PEEP。',src:'第 3 頁'},
+ {l:'basic',q:'重度代謝性酸中毒，HCO₃⁻ 8。呼吸代償的預期 PaCO₂？',o:['12 ± 2','16 ± 2','20 ± 2','40 ± 2'],a:2,x:'Winter 公式 1.5 × 8 + 8 = 20。插管後的設定要盡量達到這個值，接近插管前的分鐘通氣。',src:'第 1 頁'},
+ {l:'basic',q:'重度腦外傷，沒有腦疝脫徵象，PaCO₂ 28。怎麼處理？',o:['維持，可預防 ICP 上升','降低分鐘通氣，回到 PaCO₂ 35–45','再降到 25','提高 PEEP'],a:1,x:'不建議預防性過度換氣。PaCO₂ 30–35 只用於腦疝脫時的短暫橋接。',src:'BTF 2017'},
+ {l:'basic',q:'穩定的呼吸器病人突然 SpO₂ 78%、血壓下降。第一步？',o:['脫離呼吸器，Ambu 接 100% 氧氣手壓','開立胸部 X 光','FiO₂ 調到 1.0，等 15 分鐘','加深鎮靜'],a:0,x:'手壓可以分辨問題在機器或在病人與管路，接著跑 DOPE。手壓時放慢，給 auto-PEEP 的病人時間吐氣。',src:'第 5 頁'},
+ {l:'adv',q:'未插管，HFNC 40 L/min、FiO₂ 0.5、SpO₂ 92%，肺超音波雙側異常，肺炎 3 天內發生，無心衰竭。依 2024 全球定義？',o:['不符合，一定要有 PaO₂','不符合，需 PEEP ≥ 5','符合，S/F 184 為中度','符合非插管 ARDS，不分嚴重度'],a:3,x:'S/F = 184 ≤ 315（SpO₂ ≤ 97% 才可用），HFNC ≥ 30 L/min，超音波可作為影像依據。嚴重度分級只用於插管病人。Berlin 定義則無法涵蓋這位病人。',src:'Matthay 2024'},
+ {l:'adv',q:'VT 400，PEEP 由 10 上調到 14：Pplat 26 → 34，SpO₂ 上升 3%，MAP 72 → 60。如何解讀？',o:['肺可擴張，繼續上調','氧合變好，維持即可','驅動壓 16 → 20、Cstat 25 → 20：過度膨脹且影響循環，應退回','改 PC 即可解決'],a:2,x:'氧合改善不等於肺可擴張。肺可擴張時驅動壓應下降或持平。這裡驅動壓上升、順應性下降、血壓也掉。',src:'第 2 頁；ATS 2024'},
+ {l:'adv',q:'ART 試驗（肺泡擴張術加最佳順應性滴定 PEEP vs 低 PEEP）的結論？',o:['降低死亡率，應常規使用','實驗組 28 天死亡率較高（55.3% vs 49.3%）','無差異也無傷害，可自由選擇','只適用於 COVID-19'],a:1,x:'HR 1.20，P = .041，6 個月死亡率也較高。這是 ATS 2024 強烈反對長時間肺泡擴張術、建議「較高 PEEP 但不併用」的主要背景之一。',src:'ART, JAMA 2017'},
+ {l:'adv',q:'P/F 120、FiO₂ 0.6、PEEP 12、VT 6 mL/kg。第一次俯臥 16 小時後回仰臥，P/F 130，改善不明顯。下一步？',o:['條件仍符合就繼續下一次俯臥','判定無效，不再俯臥','改用 HFOV','改做 40 cmH₂O 肺泡擴張術'],a:0,x:'ESICM 2023 指出，即使氧合起初沒有明顯改善，俯臥仍可能保護肺，因此可繼續。PROSEVA：28 天死亡率 16.0% vs 32.8%。HFOV 與長時間高壓肺泡擴張術都不建議。',src:'Grasselli 2023；PROSEVA 2013'},
+ {l:'adv',q:'設定已最佳化（FiO₂ ≥ 0.8、VT 6 mL/kg、PEEP ≥ 10）。誰符合 EOLIA 收案條件？',o:['P/F 75，持續 2 小時','pH 7.22、PaCO₂ 55，持續 8 小時','RR 35、Pplat 32 下，pH 7.22、PaCO₂ 62，持續 7 小時','P/F 95，持續 24 小時'],a:2,x:'條件為 P/F < 50 超過 3 小時、P/F < 80 超過 6 小時，或 pH < 7.25 合併 PaCO₂ ≥ 60 超過 6 小時。EOLIA 60 天死亡率 35% vs 46%（P = .09），對照組 28% 跨組接受 ECMO，解讀時要納入。',src:'Combes 2018'},
+ {l:'adv',q:'早期 ARDS，P/F 130、PEEP 14、RASS −2，沒有明顯不同步，驅動壓 12。要不要連續輸注 cisatracurium 48 小時？',o:['要，所有 P/F < 150 都應使用','要，P/F < 200 就應使用','要，而且應用滿 7 天','不常規使用，留給需深鎮靜或難以控制的不同步'],a:3,x:'ROSE 90 天死亡率 42.5% vs 42.8%（對照組淺鎮靜、不常規肌鬆）；ACURASYS 校正後 HR 0.68（對照組深鎮靜）。ESICM 2023 反對常規使用，ATS 2024 對早期重度 ARDS 有條件建議，並建議保留給已深鎮靜或不同步難以改善者，最多約 48 小時。',src:'ROSE 2019；ACURASYS 2010；Qadir 2024'},
+ {l:'adv',q:'RASS −5，VC-A/C。每一口機器送氣之後，固定跟著出現病人的吸氣用力，有時疊成兩口氣。這是什麼？怎麼處理？',o:['反向觸發；調整鎮靜深度、RR 或 Ti，並留意疊加呼吸','無效觸發；外加 PEEP','自動觸發；把觸發調鈍','延遲循環；提高 cycle-off'],a:0,x:'反向觸發是機器送氣帶動膈肌收縮，常見於深鎮靜的 ARDS 病人，節律固定。自動觸發則是沒有病人用力卻送氣。',src:'Akoumianaki, Chest 2013'},
+ {l:'adv',q:'氣喘，RR 20、VT 400、流速 60（Te 2.6 s，I:E 1:6.5），auto-PEEP 15。下列哪一項最能延長呼氣時間？',o:['流速提高到 100 L/min','VT 降到 330 mL','RR 降到 12','I:E 已達標，不必調整'],a:2,x:'Te 分別變成：流速 100 → 2.76 s；VT 330 → 2.67 s；RR 12 → 4.6 s。降 RR 最有效，而且 I:E 達標不代表肺已排空。',src:'第 3 頁'},
+ {l:'adv',q:'PBW 60 kg，RR 30、VT 400、PaCO₂ 60。通氣比（VR）與解讀？',o:['VR 1.6，再加 RR 就好','VR 3.2，單純通氣不足，RR 加到 45','VR 代表肺順應性差','VR 3.2，死腔明顯增加，要找死腔來源'],a:3,x:'VR = 12000 × 60 ÷（60 × 100 × 37.5）= 3.2，正常約 1。分鐘通氣已不低，PaCO₂ 仍高，要找過度膨脹、管路死腔、肺栓塞，以及 CO₂ 產生過多的原因。',src:'Sinha 2019'},
+ {l:'adv',q:'BMI 45、膀胱壓 22 mmHg，ARDS。VT 已 4 mL/kg PBW，PEEP 12，Pplat 33。最合理的判斷？',o:['VT 繼續降到 3 mL/kg','Pplat 可能被胸壁與腹壓墊高，先處理腹壓，可評估跨肺壓','Pplat > 30 就應立刻上 ECMO','PEEP 降到 5 讓 Pplat 達標'],a:1,x:'Pplat 反映整個呼吸系統，胸壁僵硬與腹內壓高時會高估肺的壓力。食道壓可作個別評估，但 EPVent-2 顯示依食道壓滴定 PEEP 不比經驗性高 PEEP 好（有利機率 49.6%，P = .92），所以不是常規。',src:'Beitler, JAMA 2019'}
+];
+/*QUIZ-END*/
+
+/*MAP-START*/
+// Leaves restate rules in VE and the tool tabs; update by hand when those change.
+var VMAP = {
+ dx:[
+  {t:'接上前先確認',s:'PBW、管路、血流動力',l:[
+   ['PBW','男 50、女 45.5，加 0.91 ×（身高 − 152.4）'],
+   ['管路','ETCO₂ 波形、雙側呼吸音、管尖在隆突上 3–5 cm'],
+   ['血流動力','低血容、右心衰竭、auto-PEEP 最容易掉血壓'],
+   ['插管前 MV','代謝性酸中毒要接得上'],
+   ['三個問題','全支持或部分？保證容積或限壓？氧合或通氣？']]},
+  {t:'氧合',s:'FiO₂ 與平均氣道壓',l:[
+   ['P/F','輕度 201–300、中度 101–200、重度 ≤ 100'],
+   ['S/F','SpO₂ ≤ 97% 才可用；≤ 315 達低血氧門檻'],
+   ['ARDS 定義','1 週內、雙側浸潤（含超音波）、非完全心因性'],
+   ['非插管','HFNC ≥ 30 L/min 或 NIV/CPAP EPAP ≥ 5，不分級'],
+   ['FiO₂ ≥ 0.6','SpO₂ 仍低時優先上調 PEEP，並看血壓']]},
+  {t:'通氣與 CO₂',s:'RR × VT 與死腔',l:[
+   ['調 RR','新 RR = RR × PaCO₂ ÷ 目標，15–30 分鐘複驗'],
+   ['Winter','預期 PaCO₂ = 1.5 × HCO₃⁻ + 8 ± 2'],
+   ['PaCO₂ 低且 pH 低','這是代償，不可降分鐘通氣'],
+   ['通氣比 VR','MV × PaCO₂ ÷（PBW × 100 × 37.5），正常約 1'],
+   ['需要 RR > 35','重新檢視目標、死腔與 CO₂ 產生量']]},
+  {t:'壓力判讀',s:'先量 Pplat 與 total PEEP',l:[
+   ['Ppeak − Pplat ≥ 10','阻力型：痰、咬管、痙攣、管徑、積水'],
+   ['Pplat > 30 或驅動壓 > 15','彈性型：氣胸、主支氣管、塌陷、水腫'],
+   ['驅動壓','Pplat − PEEP，有 auto-PEEP 時用 total PEEP'],
+   ['Cstat','VT ÷ 驅動壓，正常 50–100'],
+   ['機械功率','> 17 J/min 與死亡率相關，非已驗證目標']]},
+  {t:'人機不同步',s:'先找原因再加鎮靜',l:[
+   ['無效觸發','auto-PEEP、支持過度：降 RR 或 VT／PS'],
+   ['雙重觸發','Ti 短、驅動強：實際 VT 可加倍'],
+   ['反向觸發','深鎮靜的 ARDS：調鎮靜、RR 或 Ti'],
+   ['流量不足','VC 壓力曲線下凹：提高流速或改減速波'],
+   ['提早／延遲循環','調 Ti 或 cycle-off'],
+   ['自動觸發','漏氣、積水、心跳振動：修管路、調鈍']]},
+  {t:'急性惡化',s:'先手壓，再跑 DOPE',l:[
+   ['第一步','脫離呼吸器，Ambu 接 100% 氧氣'],
+   ['D 滑脫','ETCO₂ 消失、刻度改變、單側呼吸音'],
+   ['O 阻塞','抽痰管放不下、咬管、血塊'],
+   ['P 氣胸','單側呼吸音消失、無 lung sliding：先減壓'],
+   ['E 機器','管路、氧氣源、呼吸器故障'],
+   ['Stacking','斷開 30–60 秒排氣，再降 RR']]}
+ ],
+ tx:[
+  {t:'ARDS',s:'VT 6 mL/kg PBW（容許 4–8）',l:[
+   ['目標','Pplat ≤ 30、驅動壓 ≤ 15、SpO₂ 88–95%、pH ≥ 7.30'],
+   ['pH 7.15–7.30','上調 RR，最高 35'],
+   ['pH < 7.15','RR 35；VT 可加 1 mL/kg，可考慮 NaHCO₃'],
+   ['PEEP','依 PEEP/FiO₂ 表，看驅動壓與血壓反應'],
+   ['俯臥','P/F < 150，每次 ≥ 16 小時'],
+   ['肌鬆','早期重度，不常規使用，最多約 48 小時'],
+   ['類固醇','ATS 2024 有條件建議，依病因選方案'],
+   ['VV-ECMO','EOLIA 條件，及早聯絡中心'],
+   ['避免','長時間高壓肺泡擴張術、HFOV']]},
+  {t:'COPD 急性惡化',s:'延長呼氣、回到平常 PaCO₂',l:[
+   ['先評估 NIV','pH ≤ 7.35 的高碳酸血症，無禁忌先試'],
+   ['起始','VT 6–8 mL/kg、RR 10–14、流速 60–80、I:E ≥ 1:3'],
+   ['目標','SpO₂ 88–92%，以 pH 為準，不矯正到 40'],
+   ['低血壓','斷開排氣，再降 RR、提高流速、降 VT'],
+   ['無效觸發','外加 PEEP 約 auto-PEEP 的 80%，再量 total PEEP']]},
+  {t:'重度氣喘',s:'容許高碳酸血症',l:[
+   ['起始','VT 6–8 mL/kg、RR 8–12、流速 80–100、I:E ≥ 1:4'],
+   ['目標','Pplat < 30、auto-PEEP < 10–15、pH ≥ 7.20'],
+   ['Ppeak 高','多是阻力，看 Pplat 與 auto-PEEP'],
+   ['外加 PEEP','不用來抵銷 auto-PEEP'],
+   ['藥物','SABA 加 ipratropium、類固醇、Mg 2 g、ketamine']]},
+  {t:'代謝性酸中毒',s:'接近插管前的分鐘通氣',l:[
+   ['能不插就不插','插管空窗 pH 會急降'],
+   ['起始','VT 約 8 mL/kg、RR 24–35'],
+   ['目標','PaCO₂ 達 Winter 預期值，15–20 分鐘複驗'],
+   ['預期 < 20','呼吸器難達成，評估 bicarbonate 或透析'],
+   ['監測','RR 高時量 auto-PEEP 與 Pplat']]},
+  {t:'急性腦傷',s:'正常碳酸',l:[
+   ['起始','VT 約 7 mL/kg、RR 14–18、PEEP 5–8'],
+   ['目標','PaCO₂ 35–45、SpO₂ 94–98%'],
+   ['避免','預防性過度換氣（PaCO₂ ≤ 25）'],
+   ['腦疝脫','PaCO₂ 30–35 僅作短暫橋接'],
+   ['監測','連續 ETCO₂，定期對照血氣']]},
+  {t:'神經肌肉無力與肺正常',s:'避免肺塌陷與 VT 過大',l:[
+   ['神經肌肉','VT 約 8 mL/kg、RR 12–16、PEEP 5–8'],
+   ['判斷','血氧正常不代表通氣足夠，看肺活量與 PaCO₂'],
+   ['肺部大致正常','VT 約 7 mL/kg、RR 14–18、PEEP 5，避免 > 8 mL/kg'],
+   ['脫離','條件符合就做 SBT，見呼吸器脫離導航']]}
+ ]
+};
+/*MAP-END*/
+</script>
+<script>
 (function(){
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
 const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
@@ -819,13 +1102,17 @@ const optHtml = a => `<div class="opt ${a[0]==='stop'?'avoid':a[0]==='go'?'first
 const tile = (k, v, unit, st, sub) => `<div class="tile ${st||''}"><div class="k">${k}</div><div class="v">${v==null?'—':v}${v!=null&&unit?`<small>${unit}</small>`:''}</div>${sub?`<div class="s">${sub}</div>`:''}</div>`;
 
 /* ---------- tabs ---------- */
-const TABS=['init','ards','obs','abg','trbl','mode','ref'];
+const TABS=['init','ards','obs','abg','trbl','mode','cases','quiz','map','ref'];
 const PT_TABS=new Set(['init','ards','obs','abg']);
 function showTab(id){
   if(!TABS.includes(id)) id='init';
   TABS.forEach(t=>{$('#'+t).hidden=t!==id;$('#tab-'+t).setAttribute('aria-selected',t===id?'true':'false');});
   $('#ptbar').hidden=!PT_TABS.has(id);
   try{localStorage.setItem('vent-tab',id);}catch(e){}
+  try{history.replaceState(null,'','#'+id);}catch(e){}
+  if(id==='map')drawMap();
+  const tb=$('#tab-'+id),bar=tb.parentElement,tr=tb.getBoundingClientRect(),br=bar.getBoundingClientRect();
+  if(tr.left<br.left||tr.right>br.right)bar.scrollLeft+=tr.left-br.left-16;
 }
 $$('.tab').forEach(b=>b.addEventListener('click',()=>showTab(b.dataset.t)));
 
@@ -1072,11 +1359,90 @@ function renderQuiz(){
   $('#q-next').addEventListener('click',()=>{qi++;renderQuiz();});
 }
 
+/* ---------- 7. demo cases ---------- */
+let caseId=VCASES[0].id;
+$('#c-pick').innerHTML=VCASES.map((c,i)=>`<button data-v="${c.id}" aria-pressed="false"><span>${i+1}. ${esc(c.t)}</span><small>${esc(c.s)}</small></button>`).join('');
+$$('#c-pick button').forEach(b=>b.addEventListener('click',()=>{caseId=b.dataset.v;renderCase();$('#c-body').scrollIntoView({block:'nearest'});}));
+function renderCase(){
+  segSet('#c-pick',caseId);
+  const i=VCASES.findIndex(c=>c.id===caseId),c=VCASES[i];
+  $('#c-body').innerHTML=`<div class="card">
+    <div class="row" style="justify-content:space-between;align-items:baseline"><h3>病例 ${i+1}：${esc(c.t)}</h3><span class="pill ev">${esc(c.tag)}</span></div>
+    <p style="margin-top:8px">${esc(c.who)}</p>
+    <div class="tiles" style="margin-top:12px">${c.tiles.map(x=>tile(esc(x[0]),esc(x[1]),esc(x[2]),x[3])).join('')}</div>
+    <div class="sub-h">逐步判斷</div>
+    <ol class="csteps">${c.steps.map(s=>`<li><b>${esc(s[0])}</b><span>${esc(s[1])}</span></li>`).join('')}</ol>
+    <div class="sub-h">常見陷阱</div>
+    <div class="alert warn"><ul class="plain" style="margin:0">${c.trap.map(t=>`<li>${esc(t)}</li>`).join('')}</ul></div>
+    <p class="small muted" style="margin-top:10px">依據：${esc(c.src)}</p>
+    <div class="row noprint" style="margin-top:12px">${c.load.map((l,k)=>`<button class="btn ${k?'':'primary'}" data-k="${k}">${esc(l.label)}</button>`).join('')}</div>
+  </div>`;
+  $$('#c-body [data-k]').forEach(b=>b.addEventListener('click',()=>loadCase(c.load[+b.dataset.k])));
+}
+function loadCase(l){
+  P.sex=l.sex;P.height=l.height;segSet('#p-sex',P.sex);$('#p-ht').value=P.height;
+  if(l.init){Object.assign(I,{hco3:'',base:'',shock:false},l.init);segSet('#i-pheno',I.pheno);$('#i-hco3').value=I.hco3;$('#i-base').value=I.base;$('#i-shock').checked=I.shock;$('#i-sample').hidden=true;}
+  if(l.ards){const {n,...rest}=l.ards;Object.assign(A,rest);Object.assign(A.n,n);fillArds();aUntouch();}
+  if(l.obs){Object.assign(O,{trig:false,hypo:false},l.obs);fillObs();oUntouch();}
+  if(l.abg){GK.forEach(k=>G[k]='');Object.assign(G,l.abg);fillAbg();gUntouch();}
+  if(l.trbl){Object.assign(T,l.trbl);Object.keys(T).forEach(k=>$('#t-'+k).value=T[k]);$('#t-sample').hidden=true;renderTrbl();}
+  renderAll();showTab(l.tab);window.scrollTo(0,0);toast('已帶入病例數值，可以直接修改');
+}
+
+/* ---------- 8. exam ---------- */
+const X={set:'all',a:{}};
+const xItems=()=>VQUIZ.map((q,i)=>({...q,i})).filter(q=>X.set==='all'||q.l===X.set);
+function renderExam(){
+  segSet('#x-set',X.set);
+  const it=xItems(),done=it.filter(q=>X.a[q.i]!=null),ok=done.filter(q=>X.a[q.i]===q.a);
+  const by=l=>{const s=VQUIZ.map((q,i)=>({...q,i})).filter(q=>q.l===l&&X.a[q.i]!=null);return `${s.filter(q=>X.a[q.i]===q.a).length}／${s.length}`;};
+  $('#x-score').innerHTML=`已答 <b class="mono">${done.length}／${it.length}</b>，答對 <b class="mono">${ok.length}</b>　<span class="small muted">基礎 ${by('basic')}・高階 ${by('adv')}</span>`;
+  $('#x-list').innerHTML=it.map(q=>{
+    const ans=X.a[q.i],n=q.i+1;
+    return `<div class="card quiz" id="xq${q.i}"><div class="row" style="gap:8px;align-items:center"><span class="eyebrow">第 ${n} 題</span><span class="pill ${q.l==='adv'?'warn':'mute'}">${q.l==='adv'?'高階':'基礎'}</span></div>
+      <p style="margin-top:6px;font-weight:500">${esc(q.q)}</p>
+      <div class="opts">${q.o.map((o,k)=>`<button data-q="${q.i}" data-k="${k}" ${ans!=null?'disabled':''} class="${ans==null?'':k===q.a?'right':k===ans?'wrong':''}">${String.fromCharCode(65+k)}. ${esc(o)}</button>`).join('')}</div>
+      ${ans!=null?`<div class="alert ${ans===q.a?'go':'warn'}" style="margin-top:10px"><strong>${ans===q.a?'正確':'答案：'+String.fromCharCode(65+q.a)}</strong><span class="small">${esc(q.x)}</span><span class="small muted">依據：${esc(q.src)}</span></div>`:''}</div>`;
+  }).join('');
+}
+$('#x-list').addEventListener('click',e=>{
+  const b=e.target.closest('button[data-q]');if(!b)return;
+  const q=+b.dataset.q;X.a[q]=+b.dataset.k;renderExam();
+  const again=$('#xq'+q+' .alert');if(again)again.scrollIntoView({block:'nearest'});
+});
+segBind('#x-set',v=>{X.set=v;renderExam();});
+$('#x-reset').addEventListener('click',()=>{X.a={};renderExam();window.scrollTo(0,0);});
+
+/* ---------- 9. mind map ---------- */
+function mapBranch(b,side,i){
+  return `<div class="mm-branch ${side}"><button type="button" class="mm-head" aria-expanded="false" aria-controls="mm-${side}${i}"><span class="mm-t">${i+1}. ${esc(b.t)}</span><span class="mm-s">${esc(b.s)}</span></button><ul class="mm-leaves" id="mm-${side}${i}" hidden>${b.l.map(x=>`<li><b>${esc(x[0])}</b>　${esc(x[1])}</li>`).join('')}</ul></div>`;
+}
+$('#mm-dx').innerHTML='<h3 class="mm-col dx">評估與判讀</h3>'+VMAP.dx.map((b,i)=>mapBranch(b,'dx',i)).join('');
+$('#mm-tx').innerHTML='<h3 class="mm-col tx">情境與處置</h3>'+VMAP.tx.map((b,i)=>mapBranch(b,'tx',i)).join('');
+function drawMap(){
+  const w=$('#mm'),svg=$('#mm-links');
+  if(w.offsetParent===null||getComputedStyle(svg).display==='none')return;
+  const W=w.getBoundingClientRect(),C=$('#mm-center').getBoundingClientRect();
+  svg.setAttribute('viewBox',`0 0 ${W.width} ${W.height}`);
+  svg.innerHTML=$$('#mm .mm-branch').map(b=>{
+    const dx=b.classList.contains('dx'),r=b.querySelector('.mm-head').getBoundingClientRect();
+    const x1=(dx?C.left:C.right)-W.left,y1=C.top+C.height/2-W.top,x2=(dx?r.right:r.left)-W.left,y2=r.top+r.height/2-W.top,mx=(x1+x2)/2;
+    return `<path class="${dx?'dx':'tx'}" d="M${x1} ${y1} C${mx} ${y1} ${mx} ${y2} ${x2} ${y2}"/>`;
+  }).join('');
+}
+const mmSet=(h,open)=>{h.setAttribute('aria-expanded',open);$('#'+h.getAttribute('aria-controls')).hidden=!open;};
+$('#mm').addEventListener('click',e=>{const h=e.target.closest('.mm-head');if(h){mmSet(h,h.getAttribute('aria-expanded')!=='true');drawMap();}});
+$('#mm-open').addEventListener('click',()=>{$$('#mm .mm-head').forEach(h=>mmSet(h,true));drawMap();});
+$('#mm-close').addEventListener('click',()=>{$$('#mm .mm-head').forEach(h=>mmSet(h,false));drawMap();});
+if(window.ResizeObserver)new ResizeObserver(drawMap).observe($('#mm'));else addEventListener('resize',drawMap);
+
 /* ---------- boot ---------- */
 function renderAll(){renderPt();renderInit();renderArds();renderObs();renderAbg();}
-fillArds();fillObs();fillAbg();renderAll();renderTrbl();renderQuiz();
+fillArds();fillObs();fillAbg();renderAll();renderTrbl();renderQuiz();renderCase();renderExam();
 let start='init';try{start=localStorage.getItem('vent-tab')||'init';}catch(e){}
-showTab(start);
+const hashTab=location.hash.slice(1);
+showTab(TABS.includes(hashTab)?hashTab:start);
+addEventListener('hashchange',()=>{const t=location.hash.slice(1);if(TABS.includes(t))showTab(t);});
 })();
 </script>
 </body>

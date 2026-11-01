@@ -126,5 +126,109 @@ t('no Pplat → noplat', () => assert.equal(VE.pressure({ ppeak: 40 }).pattern, 
 t('Pplat > Ppeak → invalid', () => assert.equal(VE.pressure({ ppeak: 20, pplat: 25 }).pattern, 'invalid'));
 t('driving pressure uses total PEEP when given', () => assert.equal(VE.pressure({ ppeak: 30, pplat: 25, peep: 5, tpeep: 12 }).dp, 13));
 
+console.log('Teaching content');
+const tm = html.match(/\/\*CASES-START\*\/([\s\S]*?)\/\*CASES-END\*\/[\s\S]*?\/\*QUIZ-START\*\/([\s\S]*?)\/\*QUIZ-END\*\/[\s\S]*?\/\*MAP-START\*\/([\s\S]*?)\/\*MAP-END\*\//);
+if (!tm) throw new Error('teaching blocks not found');
+const { VCASES, VQUIZ, VMAP } = new Function(tm[1] + tm[2] + tm[3] + 'return { VCASES, VQUIZ, VMAP };')();
+const caseText = id => { const c = VCASES.find(x => x.id === id); return [c.who, ...c.steps.flat(), ...c.tiles.map(x => x.join(' '))].join(' '); };
+const has = (id, ...parts) => parts.forEach(p => assert.ok(caseText(id).includes(String(p)), id + ' missing ' + p));
+const phOf = (h, c) => 6.1 + Math.log10(h / (0.0307 * c));
+t('6 cases with unique ids, steps, traps and tool load', () => {
+  assert.equal(VCASES.length, 6);
+  assert.equal(new Set(VCASES.map(c => c.id)).size, 6);
+  VCASES.forEach(c => { assert.ok(c.steps.length >= 5, c.id); assert.ok(c.trap.length >= 2, c.id); assert.ok(c.load.length >= 1, c.id); });
+});
+t('load targets exist as panes and inputs are in range', () => VCASES.forEach(c => c.load.forEach(l => {
+  assert.ok(html.includes(`id="${l.tab}" role="tabpanel"`), l.tab);
+  assert.ok(VE.pbw(l.sex, l.height));
+})));
+t('case 1 ARDS', () => {
+  const w = VE.pbw('f', 155); assert.equal(w, 47.9); has('ards', w);
+  const d = VE.ardsDef({ setting: 'inv', pao2: 64, fio2: 0.8, spo2: 90, peep: 10, c1: 1, c2: 1, c3: 1 });
+  assert.equal(d.pf, 80); assert.equal(d.severity, 'severe'); assert.equal(d.berlin, 'severe');
+  const n = VE.ardsnet({ pbw: w, vt: 480, pplat: 35, peep: 10, rr: 22, ph: 7.26, paco2: 58 });
+  assert.equal(n.vtkg, 10); assert.equal(n.dp, 25); assert.equal(n.newRr, 26);
+  // Pplat falls as VT comes down; at 330 mL it is ≤ 30, so the last step stops at 6 mL/kg.
+  const seq = [480]; [35, 33, 31, 30].forEach(pl => seq.push(VE.ardsnet({ pbw: w, vt: seq[seq.length - 1], pplat: pl, peep: 10 }).newVt));
+  assert.equal(seq.join(' → '), '480 → 430 → 380 → 330 → 290'); has('ards', seq.join(' → '));
+  assert.equal(VE.peepFor(0.8, 'lower').lo, 14); assert.deepEqual([VE.peepFor(0.8, 'higher').lo, VE.peepFor(0.8, 'higher').hi], [20, 22]);
+  const n2 = VE.ardsnet({ pbw: w, vt: 290, pplat: 29, peep: 14, rr: 34, ph: 7.24, paco2: 62 });
+  assert.equal(n2.dp, 15); assert.equal(n2.newRr, 35); assert.equal(n2.newVt, null);
+  assert.equal(VE.mechanics({ vt: 290, pplat: 29, peep: 14 }).cstat, 19); has('ards', 'Cstat 19');
+});
+t('case 2 COPD', () => {
+  const r = VE.obstructive({ kind: 'copd', rr: 24, vt: 500, flow: 45, peep: 5, tpeep: 15, ppeak: 44, pplat: 28, hypo: true });
+  assert.equal(r.ti, 0.67); assert.equal(r.te, 1.83); assert.equal(r.ie, 2.7); assert.equal(r.autoPeep, 10);
+  assert.equal(r.actions[0][1], '先斷開呼吸器 30–60 秒'); assert.deepEqual([r.rrGain.rr, r.rrGain.te, r.flowGain.te], [20, 2.33, 2.12]);
+  has('copd', '1.83', '1:2.7', 'Te 2.33', 'Te 2.12');
+  const r2 = VE.obstructive({ kind: 'copd', rr: 14, vt: 420, flow: 70, peep: 5, tpeep: 8 });
+  assert.equal(r2.te, 3.93); assert.equal(r2.autoPeep, 3); has('copd', 'Te 3.93');
+  assert.equal(Math.round(420 / VE.pbw('m', 168) * 10) / 10, 6.5);
+  const a = VE.abgAdjust({ pbw: 64.2, rr: 24, vt: 500, paco2: 78, target: 58, obstructive: true });
+  assert.equal(a.newRr, 32); assert.ok(a.vent.some(x => x[1] === '阻塞性病人'));
+  assert.ok(VE.obstructive({ kind: 'copd', rr: 14, vt: 420, flow: 70, peep: 5, tpeep: 12, trig: true }).actions.some(x => x[1] === '外加 PEEP 約 6 cmH₂O'));
+});
+t('case 3 asthma', () => {
+  const r = VE.obstructive({ kind: 'asthma', rr: 20, vt: 400, flow: 60, peep: 5, tpeep: 20, ppeak: 68, pplat: 33, hypo: true });
+  assert.deepEqual([r.ti, r.te, r.ie, r.autoPeep], [0.4, 2.6, 6.5, 15]); assert.ok(r.alerts.some(a => a[1] === 'Pplat 33'));
+  assert.equal(VE.pbw('f', 162), 54.2); has('asthma', '54.2', '1:6.5');
+  const r2 = VE.obstructive({ kind: 'asthma', rr: 10, vt: 330, flow: 90, peep: 5, tpeep: 9 });
+  assert.deepEqual([r2.ti, r2.te, r2.autoPeep], [0.22, 5.78, 4]); has('asthma', 'Te 5.78', 'auto-PEEP 4');
+  assert.equal(Math.round(330 / 54.2 * 10) / 10, 6.1);
+});
+t('case 4 DKA', () => {
+  const r = VE.initial({ pheno: 'metabolic', sex: 'm', height: 175, hco3: 5 });
+  assert.equal(r.expPaco2, 16); assert.equal(r.vt, 560); assert.ok(r.cautions.some(c => c[0] === 'stop'));
+  const c1 = 20 * 24.7 / 8; assert.equal(Math.round(c1), 62); assert.equal(Math.round(phOf(5, c1) * 100) / 100, 6.52); has('dka', '≈ 62', '6.52');
+  const mv = 0.56 * 35; assert.equal(Math.round(mv * 10) / 10, 19.6); const c2 = 20 * 24.7 / mv;
+  assert.equal(Math.round(c2), 25); assert.equal(Math.round(phOf(5, c2) * 100) / 100, 6.91); has('dka', '19.6', '6.91');
+  const a = VE.abgAdjust({ pbw: 70.6, rr: 32, vt: 560, paco2: 20, target: 40, ph: 6.98 });
+  assert.equal(a.newRr, 16); assert.ok(a.vent.some(x => x[0] === 'stop'));
+  assert.ok(Math.abs(VE.hco3Of(6.98, 20) - 5) < 0.5);
+});
+t('case 5 TBI', () => {
+  assert.equal(VE.pbw('m', 178), 73.3); assert.equal(Math.round(500 / 73.3 * 10) / 10, 6.8);
+  assert.equal(VE.abgAdjust({ rr: 22, vt: 500, paco2: 28, target: 38 }).newRr, 16);
+  assert.equal(VE.abgAdjust({ rr: 16, vt: 500, paco2: 38, target: 32 }).newRr, 19);
+  has('tbi', 'RR 16 → 19', '≈ 16');
+});
+t('case 6 acute', () => {
+  assert.equal(VE.pressure({ ppeak: 46, pplat: 40, peep: 10 }).pattern, 'elastic');
+  assert.equal(VE.pressure({ ppeak: 46, pplat: 22, peep: 10 }).pattern, 'resistive');
+  const b = VE.mechanics({ vt: 400, pplat: 21, peep: 10 }), n = VE.mechanics({ vt: 400, pplat: 40, peep: 10 }), f = VE.mechanics({ vt: 400, pplat: 22, peep: 10 });
+  assert.deepEqual([b.dp, b.cstat, n.dp, n.cstat, f.dp, f.cstat], [11, 36, 30, 13, 12, 33]); has('acute', '11 → 30', '36 → 13', 'Cstat 33');
+});
+t('20 questions: 10 basic + 10 advanced, A–D 5 each, 4 options, sourced', () => {
+  assert.equal(VQUIZ.length, 20);
+  assert.equal(VQUIZ.filter(q => q.l === 'basic').length, 10); assert.equal(VQUIZ.filter(q => q.l === 'adv').length, 10);
+  [0, 1, 2, 3].forEach(k => assert.equal(VQUIZ.filter(q => q.a === k).length, 5, 'answer ' + k));
+  VQUIZ.forEach(q => { assert.equal(q.o.length, 4); assert.ok(q.x && q.src); });
+});
+const qa = i => VQUIZ[i].o[VQUIZ[i].a];
+t('quiz answers match the engine', () => {
+  assert.equal(VE.initial({ pheno: 'ards', sex: 'f', height: 160 }).vt, 310); assert.ok(qa(0).includes('310'));
+  assert.equal(VE.ardsDef({ setting: 'inv', pao2: 75, fio2: 0.5, peep: 8, c1: 1, c2: 1, c3: 1 }).severity, 'moderate'); assert.equal(qa(1), '中度');
+  assert.equal(VE.pressure({ ppeak: 45, pplat: 23, peep: 8 }).pattern, 'resistive'); assert.ok(qa(2).includes('阻力'));
+  const m = VE.mechanics({ vt: 400, pplat: 28, peep: 10 }); assert.deepEqual([m.dp, m.cstat], [18, 22]); assert.equal(qa(3), '驅動壓 18、Cstat 約 22');
+  const p = VE.peepFor(0.7, 'lower'); assert.equal(qa(4), `${p.lo}–${p.hi}`);
+  assert.ok(VE.ardsnet({ pbw: 66, vt: 400, pplat: 26, peep: 10, rr: 20, ph: 7.25, paco2: 55 }).newRr > 20); assert.ok(qa(5).includes('上調 RR'));
+  assert.equal(VE.initial({ pheno: 'metabolic', sex: 'm', height: 170, hco3: 8 }).expPaco2, 20); assert.equal(qa(7), '20 ± 2');
+  const d = VE.ardsDef({ setting: 'non', support: 'hfnc', spo2: 92, fio2: 0.5, c1: 1, c2: 1, c3: 1 }); assert.deepEqual([d.met, d.severity, d.sf], [true, 'nonintubated', 184]); assert.ok(qa(10).includes('非插管'));
+  const a0 = VE.mechanics({ vt: 400, pplat: 26, peep: 10 }), a1 = VE.mechanics({ vt: 400, pplat: 34, peep: 14 }); assert.deepEqual([a0.dp, a1.dp, a0.cstat, a1.cstat], [16, 20, 25, 20]); assert.ok(qa(11).includes('16 → 20'));
+  const te = o => VE.obstructive({ kind: 'asthma', rr: 20, vt: 400, flow: 60, ...o }).te; assert.deepEqual([te({ flow: 100 }), te({ vt: 330 }), te({ rr: 12 })], [2.76, 2.67, 4.6]); assert.equal(qa(17), 'RR 降到 12');
+  const v = VE.mechanics({ pbw: 60, rr: 30, vt: 400, paco2: 60 }); assert.equal(v.vr, 3.2); assert.ok(qa(18).startsWith('VR 3.2，死腔'));
+  assert.ok(VE.ardsnet({ pbw: 60, vt: 240, pplat: 33, peep: 12 }).acts.some(a => a[2].includes('胸壁或腹內壓'))); assert.ok(qa(19).includes('胸壁'));
+});
+t('mind map: 6 + 6 branches, every leaf has label and text', () => {
+  assert.equal(VMAP.dx.length, 6); assert.equal(VMAP.tx.length, 6);
+  [...VMAP.dx, ...VMAP.tx].forEach(b => { assert.ok(b.t && b.s && b.l.length >= 4, b.t); b.l.forEach(x => assert.ok(x[0] && x[1])); });
+});
+t('mind map settings match PHENO', () => {
+  const leaf = (t, k) => VMAP.tx.find(b => b.t === t).l.find(x => x[0] === k)[1];
+  assert.ok(leaf('COPD 急性惡化', '起始').includes(VE.PHENO.copd.rrText));
+  assert.ok(leaf('重度氣喘', '起始').includes(VE.PHENO.asthma.rrText));
+  assert.ok(leaf('急性腦傷', '起始').includes('RR 14–18'));
+});
+
 console.log(`\n${pass} passed, ${fail} failed`);
 process.exit(fail ? 1 : 0);
